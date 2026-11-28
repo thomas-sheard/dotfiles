@@ -188,9 +188,16 @@ for_window [class="spotify"] move container to workspace 0
 
 # i've found it's useful to have at least one named (not numbered) 'void' workspace that can just have crap sent to it
 # it gives you another, non-hierarchichal way to index workspaces
-# e.g. on desktop i might automatically send steam / games to this pocket dimension and then they don't interfere with anything
+# e.g. automatically send steam / games to this pocket dimension and then they don't interfere with anything
 bindsym $mod+backslash workspace "isolated"
 bindsym $mod+Control+backslash floating disable, move container to workspace "isolated"
+
+# isolate steam processes
+for_window [class="steam"] move container to workspace "isolated"
+for_window [app_id="^com.valvesoftware.Steam$"] move container to workspace "isolated"
+for_window [class="^Steam$"] move container to workspace "isolated"
+for_window [class="^steam_app_"] move container to workspace "isolated"
+for_window [class="^steam_proton$"] move container to workspace "isolated"
 
 # resizing
 
