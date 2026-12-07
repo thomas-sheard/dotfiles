@@ -16,22 +16,15 @@ vim.opt.mousescroll = 'ver:10' -- increase scroll event sensitivity
 
 -- line numbers
 
-vim.opt.number = true -- line numbers
-vim.opt.relativenumber = true -- relative line numbers (i like both)
-
 --vim.opt.numberwidth = 3 -- 2 char width
 --vim.opt.signcolumn = "yes" -- adds padding to line numbers
 
-function _G.StatusCol()
-  local width = #tostring(vim.api.nvim_buf_line_count(0))
-  local n = vim.v.relnum ~= 0 and vim.v.relnum or vim.v.lnum
-  return n .. string.rep(' ', width - #tostring(n))
-end
-
-vim.opt.statuscolumn = '%!v:lua.StatusCol()'
-
+vim.opt.number = true
+vim.opt.relativenumber = true
 vim.opt.cursorline = true -- highlights current line
 vim.opt.cursorlineopt = 'number' -- only highlights number, not line
+
+vim.opt.statuscolumn = '%{v:relnum ? v:relnum : v:lnum} '
 
 -- indenting
 
@@ -89,7 +82,6 @@ vim.filetype.add({
     ['.*/sway/.*[^/.]+$'] = 'swayconfig',
   },
 })
-
 -- todo comments (?)
 --vim.fn.matchadd("DiagnosticInfo", "\\(TODO:\\)")
 --vim.fn.matchadd("DiagnosticWarn", "\\(HACK:\\)")

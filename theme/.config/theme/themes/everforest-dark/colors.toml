@@ -1,0 +1,28 @@
+[meta]
+name = "Everforest Dark"
+
+[colors]
+background       = "#2d353b"
+background_dark  = "#232a2e"
+background_alt   = "#343f44"
+
+foreground       = "#d3c6aa"
+foreground_muted = "#859289"
+
+red     = "#e67e80"
+orange  = "#e69875"
+yellow  = "#dbbc7f"
+green   = "#a7c080"
+cyan    = "#83c092"
+blue    = "#7fbbb3"
+purple  = "#d699b6"
+magenta = "#e0a3c4"
+
+border    = "#475258"
+selection = "#3d484d"
+cursor    = "#d3c6aa"
+
+error   = "#e67e80"
+warning = "#dbbc7f"
+info    = "#7fbbb3"
+success = "#a7c080"

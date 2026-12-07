@@ -22,6 +22,7 @@ alias ll='ls -lh --color=auto'
 alias la='ls -a --color=auto'
 alias cdot='cd ~/dotfiles'
 alias src='source ~/.bashrc'
+alias ff='fastfetch' # lol
 
 # generic functions
 

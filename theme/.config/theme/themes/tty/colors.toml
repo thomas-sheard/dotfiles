@@ -1,0 +1,28 @@
+[meta]
+name = "Obsidian"
+
+[colors]
+background       = "#070707"
+background_dark  = "#000000"
+background_alt   = "#121212"
+
+foreground       = "#e8e6e1"
+foreground_muted = "#7d7b76"
+
+red     = "#ff5f6d"
+orange  = "#ff9e64"
+yellow  = "#f2d479"
+green   = "#8fd17a"
+cyan    = "#5fd7cf"
+blue    = "#6fa8ff"
+purple  = "#b794f6"
+magenta = "#f08bd0"
+
+border    = "#2a2a2a"
+selection = "#1f2733"
+cursor    = "#ffffff"
+
+error   = "#ff5f6d"
+warning = "#f2d479"
+info    = "#6fa8ff"
+success = "#8fd17a"
