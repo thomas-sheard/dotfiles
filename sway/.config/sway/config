@@ -76,6 +76,8 @@ input type:keyboard {
 
 # new terminal
 bindsym $mod+Return exec $term
+for_window [app_id="floating_term"] floating enable, resize set width 50 ppt height 50 ppt, move position center
+bindsym $mod+Control+Return exec foot --app-id floating_term
 
 # toggle tofi (launcher)
 bindsym $mod+space exec pkill tofi-drun || tofi-drun | xargs swaymsg exec --
@@ -100,10 +102,11 @@ bindsym $mod+$down focus down
 bindsym $mod+$up focus up
 bindsym $mod+$right focus right
 
-bindsym $mod+Control+$left move left
-bindsym $mod+Control+$down move down
-bindsym $mod+Control+$up move up
-bindsym $mod+Control+$right move right
+set $jump 40px
+bindsym $mod+Control+$left move left $jump
+bindsym $mod+Control+$down move down $jump
+bindsym $mod+Control+$up move up $jump
+bindsym $mod+Control+$right move right $jump
 
 bindsym $mod+left focus left
 bindsym $mod+down focus down
