@@ -7,6 +7,7 @@ return {
   FloatBorder = { fg = p.border,     bg = p.background_dark },
   WinSeparator = { fg = p.border },
   CursorLine = { bg = p.background_alt },
+  CursorLineNr = { fg = p.foreground, bold = false },
   Visual = { bg = p.selection },
   Cursor = { fg = p.background, bg = p.cursor },
   Pmenu = { fg = p.foreground, bg = p.background_alt },

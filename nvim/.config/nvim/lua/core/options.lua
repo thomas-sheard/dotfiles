@@ -14,17 +14,30 @@ vim.opt.mouse = 'nv' -- disable mouse (learn thy motions)
 vim.opt.scrolloff = 8 -- forces 8 row buffer between cursor and screen bounds
 vim.opt.mousescroll = 'ver:10' -- increase scroll event sensitivity
 
--- line numbers
-
---vim.opt.numberwidth = 3 -- 2 char width
---vim.opt.signcolumn = "yes" -- adds padding to line numbers
+-- line numbers / gutter
 
 vim.opt.number = true
 vim.opt.relativenumber = true
-vim.opt.cursorline = true -- highlights current line
-vim.opt.cursorlineopt = 'number' -- only highlights number, not line
+vim.opt.signcolumn = 'no'   -- nothing but numbers in the column
+vim.opt.numberwidth = 1     -- drop the 4-column minimum so the width below decides
+vim.opt.cursorline = true
+vim.opt.cursorlineopt = 'number'
 
-vim.opt.statuscolumn = '%{v:relnum ? v:relnum : v:lnum} '
+local gap = 1 -- spaces between the number and the text
+
+function _G.StatusCol()
+  local buf = vim.api.nvim_win_get_buf(vim.g.statusline_winid)
+  local width = #tostring(vim.api.nvim_buf_line_count(buf)) -- digits in the largest possible number
+  if vim.v.virtnum ~= 0 then -- wrapped lines: blank, same width
+    return string.rep(' ', width + gap)
+  end
+  local current = vim.v.relnum == 0
+  local n = current and vim.v.lnum or vim.v.relnum -- absolute on the cursor line, relative elsewhere
+  local hl = current and 'CursorLineNr' or 'LineNr'
+  return ('%%#%s#%-' .. width .. 'd' .. string.rep(' ', gap)):format(hl, n)
+end
+
+vim.opt.statuscolumn = '%!v:lua.StatusCol()'
 
 -- indenting
 
