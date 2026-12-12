@@ -1,0 +1,237 @@
+% maths.tex -- problem sets, proofs and notes for pure maths.
+% compile with pdflatex (no shell-escape needed). for bibliography: pdflatex, biber, pdflatex x2.
+%
+% arch packages (if something is missing, `kpsewhich <name>.sty` will show it):
+%   texlive-latexextra texlive-mathscience texlive-pictures texlive-fontsrecommended
+%   texlive-bibtexextra biber
+
+% document toggles (mirrors the typst template) %
+\newif\iftoc        \tocfalse
+\newif\ifaidisclaimer \aidisclaimerfalse
+\newif\ifbib        \bibfalse   % needs a ref.bib next to this file
+
+\documentclass[12pt]{article}
+
+% fonts and text %
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}      % alternatives: \usepackage{newpxtext,newpxmath} (palatino-ish)
+\usepackage{microtype}
+
+% layout %
+\usepackage[a4paper, margin=2.5cm, headheight=15pt]{geometry}
+\linespread{1.15}         % set to 2 if a course demands double spacing
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em plus 0.1em}
+\setlength{\jot}{4pt}     % extra space between aligned lines
+\raggedbottom
+
+% page aesthetics %
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% maths %
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{amsthm}
+\usepackage{bm}
+\usepackage{mathrsfs}     % \mathscr
+\allowdisplaybreaks
+
+% diagrams and plots %
+\usepackage{tikz}
+\usepackage{tikz-cd}      % commutative diagrams
+\usetikzlibrary{arrows.meta, positioning, calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=newest}
+
+% lists, tables, figures, code %
+\usepackage{enumitem}
+\setlist{itemsep=0.2em, topsep=0.4em}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\graphicspath{ {./images/} }
+\usepackage{subcaption}
+\usepackage{changepage}
+\usepackage{fancyvrb}
+\usepackage{fvextra}
+\newcommand{\scalefactor}{0.8}
+
+% palette %
+\usepackage{xcolor}
+\definecolor{linkcol}{HTML}{076678}
+
+% bibliography (toggle above) %
+\ifbib
+  \usepackage[backend=biber, style=alphabetic]{biblatex}
+  \addbibresource{ref.bib}
+\fi
+
+% links and references (keep these last) %
+\usepackage[colorlinks=true, linkcolor=linkcol, citecolor=linkcol, urlcolor=linkcol]{hyperref}
+\usepackage[nameinlink]{cleveref}
+
+% theorem-like environments %
+% numbered sequentially; use \newtheorem{theorem}{Theorem}[section] to number within sections
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\renewcommand{\qedsymbol}{$\blacksquare$}
+
+% \cref names, capitalised (use \eqref for equations)
+\crefname{theorem}{Theorem}{Theorems}
+\crefname{lemma}{Lemma}{Lemmas}
+\crefname{proposition}{Proposition}{Propositions}
+\crefname{corollary}{Corollary}{Corollaries}
+\crefname{definition}{Definition}{Definitions}
+\crefname{example}{Example}{Examples}
+
+% solutions (problem sets)
+\newenvironment{soln}{\par\noindent\textit{Soln.}\ }{\par}
+
+% macros %
+
+% number systems
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+
+% delimiters: \abs{x}, \abs*{\frac{a}{b}} (starred form scales)
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+\DeclarePairedDelimiter{\inner}{\langle}{\rangle}
+\DeclarePairedDelimiter{\floor}{\lfloor}{\rfloor}
+\DeclarePairedDelimiter{\ceil}{\lceil}{\rceil}
+\DeclarePairedDelimiter{\set}{\lbrace}{\rbrace}
+
+% operators
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\supp}{supp}
+
+% arrows / relations / differential
+\newcommand{\inj}{\hookrightarrow}
+\newcommand{\surj}{\twoheadrightarrow}
+\newcommand{\nsub}{\trianglelefteq}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+
+% questions %
+\newcounter{question}
+\newcounter{subquestion}
+\newcounter{subsubquestion}
+
+\newcommand{\newquestion}[1]{
+  \setcounter{subquestion}{0}
+  \stepcounter{question}
+  \begin{adjustwidth}{2.5em}{0em}
+    \makebox[0pt][r]{\makebox[1.5em][l]{\thequestion. }}
+    \noindent #1
+  \end{adjustwidth}
+}
+
+\newcommand{\newsubquestion}[1]{
+  \stepcounter{subquestion}
+  \setcounter{subsubquestion}{0}
+  \begin{adjustwidth}{4.5em}{0em}
+    \makebox[0pt][r]{\makebox[1.5em][l]{(\alph{subquestion}) }}
+    \noindent #1
+  \end{adjustwidth}
+}
+
+\newcommand{\newsubsubquestion}[1]{
+  \stepcounter{subsubquestion}
+  \begin{adjustwidth}{6.5em}{0em}
+    \makebox[0pt][r]{\makebox[1.5em][l]{(\roman{subsubquestion})}}
+    \noindent #1
+  \end{adjustwidth}
+}
+
+\begin{document}
+
+\lhead{Thomas Sheard}
+\rhead{s4101086}
+
+\begin{center}
+  \textbf{MATH0000 Course Name} \par
+  Assignment
+  \vspace{1em}
+  \hrule
+\end{center}
+
+\iftoc
+  \tableofcontents
+  \newpage
+\fi
+
+\ifaidisclaimer
+  \vfill
+  \begin{center}
+    \textit{Generative AI tools were not used for assistance with this assessment task.}
+  \end{center}
+  \newpage
+\fi
+
+% assignment goes here
+
+\newquestion{Show that $\sqrt{2}$ is irrational.}
+\begin{soln}
+  Suppose $\sqrt{2} = a/b$ with $a, b \in \Z$ coprime and $b \neq 0$. Then $a^2 = 2b^2$,
+  so $a$ is even, say $a = 2c$. Then $2c^2 = b^2$, so $b$ is even, contradicting coprimality.
+  \qed
+\end{soln}
+
+\newsubquestion{State and prove a standard result.}
+\begin{theorem}\label{thm:example}
+  Every finite subgroup of the multiplicative group of a field is cyclic.
+\end{theorem}
+\begin{proof}
+  Omitted. See \cref{thm:example} for how references render.
+\end{proof}
+
+
+
+% commutative diagram example:
+% \[
+% \begin{tikzcd}
+%   A \arrow[r, "f"] \arrow[d, "g"'] & B \arrow[d, "h"] \\
+%   C \arrow[r, "k"']                & D
+% \end{tikzcd}
+% \]
+
+% bibliography (if using)
+
+\ifbib
+  \printbibliography
+\fi
+
+\end{document}
