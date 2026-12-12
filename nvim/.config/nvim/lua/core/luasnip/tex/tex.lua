@@ -32,9 +32,7 @@ local fmta = require("luasnip.extras.fmt").fmta
 
 local as = ls.extend_decorator.apply(s, { snippetType = "autosnippet" })
 
-local in_math = function()
-  return vim.fn["vimtex#syntax#in_mathzone"]() == 1
-end
+local in_math = require("core.mathzone")
 
 --local tex = require("utils.conditions")
 --
