@@ -294,14 +294,15 @@ set render-loading              true
 set render-loading-fg           "{colors["background"]}"
 set render-loading-bg           "{colors["foreground"]}"
 
-# recolor mode settings
+# recolor mode settings (used when recolor is toggled on with <C-r>)
 
 set recolor-lightcolor          "{colors["background"]}"
 set recolor-darkcolor           "{colors["foreground"]}"
 
 # startup options
 set adjust-open width
-set recolor true
+# open with the document's own colours; <C-r> toggles recolor
+set recolor false
 """
 
 (ZATHURA_DIR / "zathurarc").write_text(zathura)
