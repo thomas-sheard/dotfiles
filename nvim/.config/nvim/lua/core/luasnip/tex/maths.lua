@@ -13,6 +13,19 @@ local as = ls.extend_decorator.apply(s, { snippetType = "autosnippet" })
 
 local in_math = require("core.mathzone")
 
+local events = require("luasnip.util.events")
+
+-- text-only snippets expanded inside another snippet's node leave an extra jump stop
+-- (tab jumps back out into the parent node, selecting it), so unlink them after expansion
+local function text_only_opts()
+  return {
+    condition = in_math,
+    callbacks = { [-1] = { [events.enter] = function()
+      vim.schedule(function() pcall(ls.unlink_current) end)
+    end } },
+  }
+end
+
 local snippets = {}
 local function add(snip) table.insert(snippets, snip) end
 
@@ -50,11 +63,11 @@ local symbols = {
 }
 
 for key, name in pairs(greek) do
-  add(as({ trig = ";" .. key, wordTrig = false }, t("\\" .. name), { condition = in_math }))
+  add(as({ trig = ";" .. key, wordTrig = false }, t("\\" .. name), text_only_opts()))
 end
 
 for trig, text in pairs(symbols) do
-  add(as({ trig = trig, wordTrig = false }, t(text), { condition = in_math }))
+  add(as({ trig = trig, wordTrig = false }, t(text), text_only_opts()))
 end
 
 -- math snippets (expand with the completion menu / tab, like `ff`)
