@@ -1,5 +1,6 @@
 [meta]
 name = "Nord"
+scheme = "dark"
 
 [colors]
 background       = "#2e3440"

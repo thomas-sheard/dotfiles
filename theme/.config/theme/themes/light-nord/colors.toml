@@ -1,5 +1,6 @@
 [meta]
 name = "Nord Light"
+scheme = "light"
 
 [colors]
 background       = "#eceff4"

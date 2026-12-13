@@ -1,5 +1,6 @@
 [meta]
 name = "Lichen"
+scheme = "light"
 
 [colors]
 background       = "#e3e6da"

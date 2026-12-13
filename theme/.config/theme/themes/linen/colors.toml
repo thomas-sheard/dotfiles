@@ -1,5 +1,6 @@
 [meta]
 name = "Linen"
+scheme = "light"
 
 [colors]
 background       = "#f1eee5"

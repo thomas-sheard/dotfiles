@@ -1,5 +1,6 @@
 [meta]
 name = "Parchment"
+scheme = "light"
 
 [colors]
 background       = "#d8d0bc"
