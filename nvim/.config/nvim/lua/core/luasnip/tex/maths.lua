@@ -7,6 +7,7 @@ local sn = ls.snippet_node
 local f = ls.function_node
 local d = ls.dynamic_node
 
+local fmt = require("luasnip.extras.fmt").fmt
 local fmta = require("luasnip.extras.fmt").fmta
 
 local as = ls.extend_decorator.apply(s, { snippetType = "autosnippet" })
@@ -70,7 +71,65 @@ for trig, text in pairs(symbols) do
   add(as({ trig = trig, wordTrig = false }, t(text), text_only_opts()))
 end
 
--- math snippets (expand with the completion menu / tab, like `ff`)
+-- core constructs
+
+local function m_opts() return { condition = in_math } end
+
+-- display environments (text mode, so no in_math condition)
+add(as("eqn", fmta(
+  [[
+  \begin{equation*}
+    <>
+  \end{equation*}
+  ]], { i(0) }
+)))
+
+add(s("ali", fmta(
+  [[
+  \begin{align*}
+    <>
+  \end{align*}
+  ]], { i(0) }
+)))
+
+-- wrappers. each has a single field, so when one is expanded inside another
+-- snippet's field the Tab handler (core/tab.lua) unlinks it at its boundary.
+add(as("mbb",  fmta("\\mathbb{<>}", { i(0) }), m_opts()))
+add(as("mbf",  fmta("\\mathbf{<>}", { i(0) }), m_opts()))
+add(as("sqrt", fmta("\\sqrt{<>}",  { i(0) }), m_opts()))
+add(as({ trig = "_", wordTrig = false }, fmta("_{<>}", { i(0) }), m_opts()))
+add(as({ trig = "^", wordTrig = false }, fmta("^{<>}", { i(0) }), m_opts()))
+
+-- fractions (one snippet; `ff` and `mff` used to be identical)
+add(as("mff", fmta("\\frac{<>}{<>}<>", { i(1, "n"), i(2, "d"), i(0) }), m_opts()))
+
+add(s("dot", t("\\cdot"), m_opts()))
+add(s("d",   fmta("\\d{<>}", { i(0) }), m_opts()))
+
+add(s("int",  fmta("\\int_{<>}^{<>}", { i(1), i(0) }), m_opts()))
+add(s("ud",   fmta("^{<>}_{<>}",      { i(1), i(0) }), m_opts()))
+add(s("eval", fmta("\\left[ <> \\right]_{<>}^{<>}", { i(1), i(2), i(0) }), m_opts()))
+
+-- arr<rows><cols>: bare array body, e.g. arr23
+add(as({ trig = "arr(%d)(%d)", regTrig = true, name = "array" }, {
+  d(1, function(_, snip)
+    local rows = tonumber(snip.captures[1])
+    local cols = tonumber(snip.captures[2])
+    local nodes, n, parts = {}, 1, {}
+    for row = 1, rows do
+      local cells = {}
+      for _ = 1, cols do
+        cells[#cells + 1] = " {} "
+        nodes[#nodes + 1] = i(n)
+        n = n + 1
+      end
+      parts[#parts + 1] = table.concat(cells, "&")
+    end
+    return sn(nil, fmt(table.concat(parts, " \\\\\n"), nodes))
+  end),
+}, m_opts()))
+
+-- math snippets (expand with the completion menu / tab)
 
 local function ms(trig, body, nodes)
   add(s(trig, fmta(body, nodes), { condition = in_math }))
