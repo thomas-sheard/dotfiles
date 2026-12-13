@@ -38,6 +38,14 @@ autopairs.add_rules({
   rule("(", ")", {"tex", "latex", "md", "markdown", "typ", "typst"}),
 })
 
+-- in tex math, `"` is an autosnippet for \text{}; if autopairs also inserts a closing
+-- quote the snippet expands with a stray `"` left after the cursor. so don't pair it there.
+-- (inside \text{} the mathzone check is false again, so quotes pair normally in prose)
+local in_math = require("core.mathzone")
+for _, r in ipairs(autopairs.get_rules('"')) do
+  r:with_pair(function() return not (vim.bo.filetype == "tex" and in_math()) end)
+end
+
 -- enables autopairs after a function completion
 
 local cmp = require('cmp')

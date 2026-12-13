@@ -100,8 +100,10 @@ add(as("sqrt", fmta("\\sqrt{<>}",  { i(0) }), m_opts()))
 add(as({ trig = "_", wordTrig = false }, fmta("_{<>}", { i(0) }), m_opts()))
 add(as({ trig = "^", wordTrig = false }, fmta("^{<>}", { i(0) }), m_opts()))
 
--- fractions (one snippet; `ff` and `mff` used to be identical)
-add(as("mff", fmta("\\frac{<>}{<>}<>", { i(1, "n"), i(2, "d"), i(0) }), m_opts()))
+add(as({ trig = '"', wordTrig = false }, fmta("\\text{<>}", { i(0) }), m_opts()))
+
+-- fraction 
+add(as("mf", fmta("\\frac{<>}{<>}<>", { i(1, "num"), i(2, "den"), i(0) }), m_opts()))
 
 add(s("dot", t("\\cdot"), m_opts()))
 add(s("d",   fmta("\\d{<>}", { i(0) }), m_opts()))

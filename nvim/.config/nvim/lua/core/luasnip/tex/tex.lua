@@ -5,6 +5,8 @@ local ls = require('luasnip')
 local s = ls.snippet
 local i = ls.insert_node
 
+local as = ls.extend_decorator.apply(s, { snippetType = "autosnippet" })
+
 local fmta = require("luasnip.extras.fmt").fmta
 
 return {
@@ -54,7 +56,7 @@ s("dverb", fmta(
   {i(0)}
 )),
 
-s("tbf", fmta(
+as("*", fmta(
   [[
   \textbf{<>}
   ]],
@@ -63,7 +65,7 @@ s("tbf", fmta(
   }
 )),
 
-s("tit", fmta(
+as("_", fmta(
   [[
   \textit{<>}
   ]],
