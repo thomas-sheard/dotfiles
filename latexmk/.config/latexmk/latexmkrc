@@ -1,0 +1,23 @@
+# global latexmk config: one command does pdflatex + biber + makeindex + reruns.
+# used by `texwrite` (watch), `compile`, `recompile` and vimtex.
+
+$pdf_mode = 1;                      # pdflatex -> pdf
+$bibtex_use = 2;                    # run biber/bibtex when needed, clean .bbl on -C
+
+# never stop at the first error: report it and keep the watcher alive.
+# -file-line-error gives `main.tex:12: message` lines that are easy to read and jump to.
+$pdflatex = 'pdflatex -interaction=nonstopmode -file-line-error -synctex=1 %O %S';
+$xelatex  = 'xelatex -interaction=nonstopmode -file-line-error -synctex=1 %O %S';
+
+# viewer: zathura reloads by itself when the pdf changes, so it is only started once.
+# `start` makes latexmk detach it.
+$pdf_previewer = 'start zathura %O %S';
+$pvc_view_file_via_temporary = 0;   # write the pdf in place so zathura sees it
+
+# watch every ~1s, and don't re-run when only the pdf changes
+$sleep_time = 1;
+
+# one-line confirmation after a good run (errors are printed by latexmk itself)
+$success_cmd = 'echo "compiled ok"';
+# in -silent -pvc mode latexmk hides tex errors, so print them from the log ourselves
+$failure_cmd = 'grep -E -A3 "^(\./)?[^ :]+:[0-9]+:|^! " %Y%R.log | head -60; true';

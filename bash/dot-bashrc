@@ -81,48 +81,29 @@ typwrite() {
 }
 
 # latex functions
+# latexmk does pdflatex + biber + makeindex + reruns by itself (config: ~/.config/latexmk/latexmkrc)
+# `texwrite` (in ~/bin) is the watcher, the counterpart of `typwrite`.
+
+_texfile() {
+  # main.tex if present, else the only .tex in this dir
+  if [ -f main.tex ]; then echo main.tex; return; fi
+  local f; f=( *.tex )
+  [ -f "${f[0]}" ] && echo "${f[0]}"
+}
 
 compile() {
-  FILE=`find . -maxdepth 1 -name "*.tex"`
-  NAME=${FILE%.*}
-  pdflatex "$NAME.tex"
-  biber "$NAME.bcf"
-  makeindex "$NAME.idx"
-  pdflatex "$NAME.tex"
-  pdflatex "$NAME.tex"
-  zathura "$NAME.pdf" &
+  local f; f=$(_texfile) || return 1
+  latexmk -pdf -silent "$f" && { zathura "${f%.tex}.pdf" & }
 }
 
 recompile() {
-#  FILE=`find . -name "*.tex"`
-#  NAME=${FILE%.*}
-  pdflatex "$NAME.tex"
-  biber "$NAME.bcf"
-  makeindex "$NAME.idx"
-  pdflatex "$NAME.tex"
-  pdflatex "$NAME.tex"
+  local f; f=$(_texfile) || return 1
+  latexmk -pdf -silent "$f"
 }
 
 xecompile() {
-  FILE=`find . -name "*.tex"`
-  NAME=${FILE%.*}
-  xelatex "$NAME.tex"
-  biber "$NAME.bcf"
-  makeindex "$NAME.idx"
-  xelatex "$NAME.tex"
-  xelatex "$NAME.tex"
-  zathura "$NAME.pdf"
-}
-
-hxecompile() {
-  FILE=`find . -name "main.tex"`
-  NAME=${FILE%.*}
-  xelatex "$NAME.tex"
-  biber "$NAME.bcf"
-  makeindex "$NAME.idx"
-  xelatex "$NAME.tex"
-  xelatex "$NAME.tex"
-  zathura "$NAME.pdf"
+  local f; f=$(_texfile) || return 1
+  latexmk -xelatex -silent "$f" && { zathura "${f%.tex}.pdf" & }
 }
 
 #texplate() {

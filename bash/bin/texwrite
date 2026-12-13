@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# latex counterpart of typwrite
+# config lives in ~/.config/latexmk/latexmkrc
+
+engine=-pdf
+if [[ ${1:-} == -x ]]; then engine=-xelatex; shift; fi
+
+file=${1:-}
+if [[ -z $file ]]; then
+  if [[ -f main.tex ]]; then
+    file=main.tex
+  else
+    shopt -s nullglob
+    tex=( *.tex )
+    case ${#tex[@]} in
+      0) echo "texwrite: no .tex file in $PWD" >&2; exit 1 ;;
+      1) file=${tex[0]} ;;
+      *) echo "texwrite: several .tex files here, pick one: ${tex[*]}" >&2; exit 1 ;;
+    esac
+  fi
+fi
+
+# latexmk -pvc compiles once, starts zathura, then waits for changes.
+# C-c stops it; the pdf and aux files are left in place.
+exec latexmk "$engine" -silent -pvc -view=pdf "$file"
