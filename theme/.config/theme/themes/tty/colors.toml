@@ -1,5 +1,6 @@
 [meta]
-name = "Obsidian"
+name = "TTY"
+scheme = "dark"
 
 [colors]
 background       = "#070707"

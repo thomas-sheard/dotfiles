@@ -1,5 +1,6 @@
 [meta]
 name = "Gruvbox"
+scheme = "dark"
 
 [colors]
 background       = "#282828"

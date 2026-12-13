@@ -1,5 +1,6 @@
 [meta]
 name = "Everforest"
+scheme = "dark"
 
 [colors]
 background       = "#2D353B"

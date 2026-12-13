@@ -1,5 +1,6 @@
 [meta]
 name = "Kanagawa Wave"
+scheme = "dark"
 
 [colors]
 background       = "#1f1f28"

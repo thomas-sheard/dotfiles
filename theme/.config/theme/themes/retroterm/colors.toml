@@ -1,5 +1,6 @@
 [meta]
 name = "Amber Terminal"
+scheme = "dark"
 
 [colors]
 background       = "#0b0c0a"

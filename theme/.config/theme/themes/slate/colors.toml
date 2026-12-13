@@ -1,5 +1,6 @@
 [meta]
 name = "Slate"
+scheme = "dark"
 
 [colors]
 background       = "#303739"

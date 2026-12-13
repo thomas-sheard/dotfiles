@@ -1,5 +1,6 @@
 [meta]
 name = "Solarized Dark"
+scheme = "dark"
 
 [colors]
 background       = "#002b36"

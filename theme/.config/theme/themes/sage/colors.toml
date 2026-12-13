@@ -1,5 +1,6 @@
 [meta]
-name = "Sage Dusk"
+name = "Sage"
+scheme = "dark"
 
 [colors]
 background       = "#30372f"

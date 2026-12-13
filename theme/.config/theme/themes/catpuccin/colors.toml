@@ -1,5 +1,6 @@
 [meta]
 name = "Catppuccin Mocha"
+scheme = "dark"
 
 [colors]
 background       = "#1e1e2e"

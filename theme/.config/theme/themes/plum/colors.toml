@@ -1,5 +1,6 @@
 [meta]
 name = "Plum"
+scheme = "dark"
 
 [colors]
 background       = "#332f34"

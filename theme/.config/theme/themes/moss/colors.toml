@@ -1,5 +1,6 @@
 [meta]
 name = "Moss"
+scheme = "dark"
 
 [colors]
 background       = "#252822"
