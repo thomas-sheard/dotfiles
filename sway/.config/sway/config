@@ -76,8 +76,13 @@ input type:keyboard {
 
 # new terminal
 bindsym $mod+Return exec $term
-for_window [app_id="floating_term"] floating enable, resize set width 54 ppt height 54 ppt, move position center
+for_window [app_id="floating_term"] floating enable, resize set width 50 ppt height 50 ppt, move position center
 bindsym $mod+Control+Return exec foot --app-id floating_term
+
+# file dialogs float, centred, at a sane size: zenity (screenshot save-as) and the gtk file
+# chooser portal (browser downloads/uploads). check app ids with: swaymsg -t get_tree | grep app_id
+for_window [app_id="^zenity$"] floating enable, resize set width 50 ppt height 60 ppt, move position center
+for_window [app_id="^xdg-desktop-portal-gtk$"] floating enable, resize set width 50 ppt height 60 ppt, move position center
 
 # toggle tofi (launcher)
 bindsym $mod+space exec pkill tofi-drun || tofi-drun | xargs swaymsg exec --

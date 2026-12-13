@@ -47,6 +47,8 @@ apply() {
     swaymsg reload
     makoctl reload
     "$THEME_ROOT/reload-foot" || true   # repaint running foot windows
+    # the gtk file-dialog portal only reads gtk.css when it starts; restart it if running
+    systemctl --user --no-block try-restart xdg-desktop-portal-gtk.service || true
     echo "theme applied: $theme"
 }
 

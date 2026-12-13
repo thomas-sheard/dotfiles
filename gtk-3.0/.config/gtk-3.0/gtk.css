@@ -270,3 +270,26 @@ pathbar button {
     border-color: @border;
 }
 
+
+
+/* square corners everywhere. adw-gtk3 rounds the top of client-side-decorated windows
+   (the file chooser dialog), but the content boxes styled above paint square corners over
+   the bottom, so the two halves didn't match. */
+window,
+window.csd,
+decoration,
+headerbar,
+.titlebar {
+    border-radius: 0;
+}
+
+decoration {
+    box-shadow: none;
+    margin: 0;
+}
+
+/* thin border on dialogs (file chooser etc.) so they don't blend into the windows behind.
+   only dialogs: tiled windows already get a border from sway. */
+window.dialog decoration {
+    border: 1px solid @border;
+}
