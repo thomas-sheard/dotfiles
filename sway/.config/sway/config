@@ -76,7 +76,7 @@ input type:keyboard {
 
 # new terminal
 bindsym $mod+Return exec $term
-for_window [app_id="floating_term"] floating enable, resize set width 50 ppt height 50 ppt, move position center
+for_window [app_id="floating_term"] floating enable, resize set width 52 ppt height 52 ppt, move position center
 bindsym $mod+Control+Return exec foot --app-id floating_term
 
 # file dialogs float, centred, at a sane size: zenity (screenshot save-as) and the gtk file
