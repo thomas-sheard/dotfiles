@@ -47,31 +47,23 @@ cmp.setup {
 --        end,
 --      end, {'i', 's'}),
 
-    ['<Tab>'] = cmp.mapping(function(fallback)
-      if cmp.visible() and cmp.get_active_entry() then
-        cmp.confirm({ behavior = cmp.ConfirmBehavior.Replace, select = false })
-      elseif luasnip.locally_jumpable(1) then
-        luasnip.jump(1)
-      else
-        local has_tabout, tabout = pcall(require, "tabout")
-        if has_tabout then
-          tabout.tabout() 
-        else
-          fallback()
-        end
-      end
-    end, { 'i', 's' }),
+--    ['<Tab>'] = cmp.mapping(function(fallback)
+--      if cmp.visible() and cmp.get_active_entry() then
+--        cmp.confirm({ behavior = cmp.ConfirmBehavior.Replace, select = false })
+--      elseif luasnip.locally_jumpable(1) then
+--        luasnip.jump(1)
+--      else
+--        local has_tabout, tabout = pcall(require, "tabout")
+--        if has_tabout then
+--          tabout.tabout() 
+--        else
+--          fallback()
+--        end
+--      end
+--    end, { 'i', 's' }),
 
-      -- shift tab will jump back through a snippet
-      -- else, will fallback
-
-      ['<S-Tab>'] = cmp.mapping(function(fallback)
-        if luasnip.locally_jumpable(-1) then
-          luasnip.jump(-1)
-       else
-          fallback()
-        end
-      end, {'i', 's'}),
+['<Tab>']   = cmp.mapping(function(fallback) require('core.tab').tab(fallback) end, { 'i', 's' }),
+['<S-Tab>'] = cmp.mapping(function(fallback) require('core.tab').stab(fallback) end, { 'i', 's' }),
 
       -- C-j navigates down in cmp menu
 

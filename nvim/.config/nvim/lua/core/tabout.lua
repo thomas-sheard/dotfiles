@@ -1,7 +1,7 @@
 require('tabout').setup{
   lazy = true,
-  tabkey = '<Tab>',
-  backwards_tabkey = '<S-Tab>',
+  tabkey = '',
+  backwards_tabkey = '',
   act_as_tab = true,
 
   enable_backwards = true,

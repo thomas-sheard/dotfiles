@@ -186,14 +186,14 @@ as("sqrt", fmta(
   {
     i(0)
   }
-)),
+), {condition = in_math}),
 
 s("ff", fmta(
   [[
-  \frac{<>}{<>}
+  \frac{<>}{<>}<>
   ]],
   {
-    i(1, "num"), i(0, "den")
+    i(1, "num"), i(2, "den"), i(0)
   }
 )),
 
