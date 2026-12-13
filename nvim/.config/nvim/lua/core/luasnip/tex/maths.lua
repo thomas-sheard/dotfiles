@@ -99,7 +99,6 @@ add(as("mbf",  fmta("\\mathbf{<>}", { i(0) }), m_opts()))
 add(as("sqrt", fmta("\\sqrt{<>}",  { i(0) }), m_opts()))
 add(as({ trig = "_", wordTrig = false }, fmta("_{<>}", { i(0) }), m_opts()))
 add(as({ trig = "^", wordTrig = false }, fmta("^{<>}", { i(0) }), m_opts()))
-
 add(as({ trig = '"', wordTrig = false }, fmta("\\text{<>}", { i(0) }), m_opts()))
 
 -- fraction 
