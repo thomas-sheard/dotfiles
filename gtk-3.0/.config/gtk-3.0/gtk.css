@@ -167,3 +167,106 @@ link:hover {
 .success {
     color: @success;
 }
+
+
+/* --- chrome that adw-gtk3 draws itself and so kept the other variant's colours --- */
+
+headerbar,
+.titlebar,
+toolbar,
+.toolbar,
+.primary-toolbar,
+menubar,
+actionbar,
+statusbar {
+    background-color: @background_alt;
+    background-image: none;
+    color: @foreground;
+    border-color: @border;
+    box-shadow: none;
+}
+
+headerbar label,
+toolbar label,
+menubar menuitem label {
+    color: @foreground;
+}
+
+/* sidebars (thunar places pane, file chooser) */
+.sidebar,
+placessidebar,
+placessidebar list,
+placessidebar row,
+stacksidebar {
+    background-color: @background_dark;
+    color: @foreground;
+}
+
+/* lists, trees, icon views and the scroll containers around them */
+.view,
+treeview.view,
+iconview,
+viewport,
+scrolledwindow {
+    background-color: @background;
+    color: @foreground;
+}
+
+treeview.view header button {
+    background-color: @background_alt;
+    color: @foreground;
+    border-color: @border;
+}
+
+paned > separator,
+separator {
+    background-color: @border;
+    background-image: none;
+    color: @border;
+}
+
+notebook,
+notebook > header,
+notebook > header > tabs > tab {
+    background-color: @background_alt;
+    color: @foreground;
+    border-color: @border;
+}
+
+notebook > header > tabs > tab:checked {
+    background-color: @background;
+}
+
+/* dialogs and message boxes */
+dialog,
+messagedialog,
+.dialog-vbox,
+.dialog-action-box,
+infobar {
+    background-color: @background;
+    color: @foreground;
+}
+
+/* checkboxes and radios */
+check,
+radio {
+    background-color: @background_dark;
+    border-color: @border;
+    color: @foreground;
+}
+
+check:checked,
+radio:checked {
+    background-color: @cyan;
+    color: @background;
+}
+
+/* thunar's path bar / location bar */
+button.path-bar-button,
+.path-bar button,
+pathbar button {
+    background-color: @background_alt;
+    color: @foreground;
+    border-color: @border;
+}
+
