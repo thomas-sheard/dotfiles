@@ -11,3 +11,6 @@ vim.api.nvim_create_autocmd("FileType", {
 
 vim.api.nvim_create_user_command("ThemeAudit", require("core.theme.audit").run, {})
 
+
+-- re-apply the colourscheme whenever the theme engine regenerates palette.lua
+require("core.theme.reload").watch()

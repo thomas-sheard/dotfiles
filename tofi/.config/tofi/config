@@ -13,7 +13,5 @@ font = /home/thomas/.local/share/fonts/Iosevka/dist/IosevkaVariant2/WOFF2/Iosevk
 include = font.conf
 font-features = "smlp, c2lp"
 
-text-color = #ABB2BF
-selection-color = #9CAF88
+# colours (text, selection, background incl. translucency) come from the theme engine
 include = theme.conf
-background-color = #000A

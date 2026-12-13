@@ -13,8 +13,8 @@ waybar/.config/waybar/theme.css
 mako/.config/mako/colors
 nvim/.config/nvim/lua/core/theme/palette.lua
 gtk-3.0/.config/gtk-3.0/theme.css
+gtk-3.0/.config/gtk-3.0/settings.ini
 
 # other
 *.uuid
 nvim/.config/nvim/lazy-lock.json
-

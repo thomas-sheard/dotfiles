@@ -19,12 +19,15 @@ with COLORS_FILE.open("rb") as f:
 
 colors = theme["colors"]
 
+# "dark" or "light", from [meta] in colors.toml. anything that follows the system
+# colour scheme (browsers, gtk4/libadwaita, ...) is told via gsettings at the end.
+scheme = theme.get("meta", {}).get("scheme", "dark")
+if scheme not in ("dark", "light"):
+    raise SystemExit(f"colors.toml: meta.scheme must be 'dark' or 'light', got {scheme!r}")
+
 # badly named. just strips leading hash from hex
 def foot_color(name):
     return colors[name].lstrip("#")
-
-# boolean for light themes
-is_light = False # not(int(("0x" + foot_color("background")).encode('utf-8').hex()) < 888888)
 
 # generate waybar theme
 
@@ -57,19 +60,13 @@ print(f"generated {WAYBAR_DIR / 'theme.css'}")
 TOFI_DIR = Path.home() / ".config" / "tofi"
 TOFI_DIR.mkdir(parents=True, exist_ok=True)
 
-if is_light:
-    tofi = f"""\
-    text-color = {colors["foreground"]}
-    selection-color = {colors["green"]}
-    background-color = {colors["background"]}
-    light
-    """
-else:
-    tofi = f"""\
-    text-color = {colors["foreground"]}
-    selection-color = {colors["green"]}
-    dark
-    """
+tofi = f"""\
+text-color = {colors["foreground"]}
+selection-color = {colors["green"]}
+# aa = ~67% opaque, the translucent overlay look
+background-color = {colors["background"]}aa
+border-color = {colors["border"]}
+"""
 
 (TOFI_DIR / "theme.conf").write_text(tofi)
 
@@ -234,6 +231,22 @@ gtk3 = f"""\
 
 print(f"generated {GTK3_DIR / 'theme.css'}")
 
+# settings.ini = settings.ini.base (static, tracked) + the two lines that depend on the scheme.
+# adw-gtk3 ships light and dark variants; prefer-dark-theme picks between them.
+base = GTK3_DIR / "settings.ini.base"
+ini = GTK3_DIR / "settings.ini"
+if base.exists():
+    if ini.is_symlink():
+        ini.unlink()   # old stowed copy of the static file
+    dark = scheme == "dark"
+    ini.write_text(
+        base.read_text().rstrip("\n")
+        + "\n"
+        + f"gtk-theme-name={'adw-gtk3-dark' if dark else 'adw-gtk3'}\n"
+        + f"gtk-application-prefer-dark-theme={1 if dark else 0}\n"
+    )
+    print(f"generated {ini}")
+
 # generate zathura theme
 
 # destination
@@ -351,3 +364,17 @@ if site_theme:
 
     print(f"generated {WEBSITE_DIR / 'theme.css'}")
 
+# tell the system which colour scheme is active
+# gsettings -> dconf -> xdg-desktop-portal-gtk -> org.freedesktop.appearance color-scheme,
+# which chromium-based browsers read (and re-read live) for prefers-color-scheme
+
+import shutil
+import subprocess
+
+if shutil.which("gsettings"):
+    value = "prefer-light" if scheme == "light" else "prefer-dark"
+    subprocess.run(
+        ["gsettings", "set", "org.gnome.desktop.interface", "color-scheme", value],
+        check=False,
+    )
+    print(f"system colour scheme: {value}")

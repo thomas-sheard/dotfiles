@@ -46,6 +46,7 @@ apply() {
     generate
     swaymsg reload
     makoctl reload
+    "$THEME_ROOT/reload-foot" || true   # repaint running foot windows
     echo "theme applied: $theme"
 }
 
