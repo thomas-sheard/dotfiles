@@ -76,7 +76,7 @@ input type:keyboard {
 
 # new terminal
 bindsym $mod+Return exec $term
-for_window [app_id="floating_term"] floating enable, resize set width 50 ppt height 50 ppt, move position center
+for_window [app_id="floating_term"] floating enable, resize set width 54 ppt height 54 ppt, move position center
 bindsym $mod+Control+Return exec foot --app-id floating_term
 
 # toggle tofi (launcher)
