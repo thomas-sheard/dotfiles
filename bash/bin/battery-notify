@@ -41,7 +41,7 @@ notify() { notify-send -a battery -h string:x-canonical-private-synchronous:batt
 
 if [[ $status == Discharging ]]; then
   rm -f "$state/full"
-  [[ -n $last && $last != Discharging ]] && notify "discharging" "power is unplugged" -u normal
+  [[ -n $last && $last != Discharging ]] && notify "discharging" "power is unplugged" -u low
 
   if (( level <= crit )); then
     [[ -f $state/critical ]] || date +%s > "$state/critical"
@@ -54,8 +54,8 @@ if [[ $status == Discharging ]]; then
       # same notification slot every tick, so the countdown updates in place.
       # -t 0: never time out (mako's default-timeout would hide it after 1.5s).
       if (( remaining <= 60 )); then left="under a minute"
-      else left="$(( (remaining + 59) / 60 )) minutes"; fi
-      notify "critical battery ($level%)" "shutting down in $left unless plugged in" -u critical -t 0
+      else left="$(( (remaining + 59) / 60 )) min."; fi
+      notify "critical battery ($level%)" "shutdown in $left unless plugged in" -u critical -t 0
     fi
   elif (( level <= warn )) && [[ ! -f $state/low ]]; then
     touch "$state/low"
@@ -70,6 +70,6 @@ else
     [[ $last == Discharging ]] && notify "charging" "connected to power" -u low
   elif [[ ! -f $state/full ]]; then      # Full / Not charging (at the charge limit)
     touch "$state/full"
-    [[ -n $last ]] && notify "fully charged" "battery is at ${limit}%" -u low
+    [[ -n $last ]] && notify "fully charged" "battery is full" -u normal
   fi
 fi
