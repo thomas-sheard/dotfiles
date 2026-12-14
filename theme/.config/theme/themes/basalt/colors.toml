@@ -1,0 +1,29 @@
+[meta]
+name = "Basalt"
+scheme = "dark"
+
+[colors]
+background       = "#101214"
+background_dark  = "#0a0b0c"
+background_alt   = "#1a1d20"
+
+foreground       = "#e4e6e3"
+foreground_muted = "#858c8a"
+
+red     = "#d9777a"
+orange  = "#d9966b"
+yellow  = "#dcc27e"
+green   = "#a3c288"
+cyan    = "#7fc0b6"
+blue    = "#7fa6c9"
+purple  = "#aa9bc9"
+magenta = "#c98fae"
+
+border    = "#343a3d"
+selection = "#2b3a44"
+cursor    = "#f0f2ef"
+
+error   = "#d9777a"
+warning = "#dcc27e"
+info    = "#7fa6c9"
+success = "#a3c288"

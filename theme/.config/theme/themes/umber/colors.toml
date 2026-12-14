@@ -1,0 +1,29 @@
+[meta]
+name = "Umber"
+scheme = "dark"
+
+[colors]
+background       = "#181716"
+background_dark  = "#101010"
+background_alt   = "#23211f"
+
+foreground       = "#e8e0d0"
+foreground_muted = "#8a8272"
+
+red     = "#e07a6a"
+orange  = "#e0a070"
+yellow  = "#e3c27a"
+green   = "#a9c27f"
+cyan    = "#7fbfac"
+blue    = "#86aac4"
+purple  = "#b89ab8"
+magenta = "#cf8fa4"
+
+border    = "#3b3832"
+selection = "#343a35"
+cursor    = "#f0e8d8"
+
+error   = "#e07a6a"
+warning = "#e3c27a"
+info    = "#86aac4"
+success = "#a9c27f"
