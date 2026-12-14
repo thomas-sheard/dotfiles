@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# battery-watch: run battery-notify the moment the kernel reports a power event
+# (charger plugged / unplugged, status change), instead of waiting for the next
+# one-minute timer tick. started by battery-watch.service.
+#
+# `udevadm monitor` needs no root. it prints one line per event; battery-notify is
+# idempotent (it compares against its saved state), so bursts of events are harmless.
+
+notify="$(dirname "$(readlink -f "$0")")/battery-notify"
+
+udevadm monitor --udev --subsystem-match=power_supply | while read -r _; do
+  #sleep 1          # let the battery status settle after the event
+  "$notify"
+done

@@ -44,15 +44,18 @@ if [[ $status == Discharging ]]; then
   [[ -n $last && $last != Discharging ]] && notify "discharging" "power is unplugged" -u normal
 
   if (( level <= crit )); then
-    if [[ -f $state/critical ]]; then
-      since=$(<"$state/critical")
-      if (( $(date +%s) - since >= grace )); then
-        notify "shutting down" "battery is empty" -u critical
-        systemctl poweroff
-      fi
+    [[ -f $state/critical ]] || date +%s > "$state/critical"
+    since=$(<"$state/critical")
+    remaining=$(( grace - ( $(date +%s) - since ) ))
+    if (( remaining <= 0 )); then
+      notify "shutting down" "battery is empty" -u critical -t 0
+      systemctl poweroff
     else
-      date +%s > "$state/critical"
-      notify "critical battery ($level%)" "shutting down in $(( grace / 60 )) minutes unless plugged in" -u critical
+      # same notification slot every tick, so the countdown updates in place.
+      # -t 0: never time out (mako's default-timeout would hide it after 1.5s).
+      if (( remaining <= 60 )); then left="under a minute"
+      else left="$(( (remaining + 59) / 60 )) minutes"; fi
+      notify "critical battery ($level%)" "shutting down in $left unless plugged in" -u critical -t 0
     fi
   elif (( level <= warn )) && [[ ! -f $state/low ]]; then
     touch "$state/low"

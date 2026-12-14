@@ -1,0 +1,12 @@
+[Unit]
+Description=Notify when the charger is plugged or unplugged
+# skipped on machines without a battery (desktop)
+ConditionPathExistsGlob=/sys/class/power_supply/BAT*
+
+[Service]
+ExecStart=%h/bin/battery-watch
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target
