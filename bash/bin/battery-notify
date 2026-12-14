@@ -1,0 +1,72 @@
+#!/usr/bin/env bash
+# battery-notify: low / critical / charging notifications, run once a minute by
+# battery-notify.timer (see systemd/.config/systemd/user/).
+#
+# - state lives in $XDG_RUNTIME_DIR, so it resets on reboot and can't go stale
+# - the percentage is rescaled so a TLP charge limit (e.g. 80) reads as 100%
+# - at/below the critical level it warns, then powers off after a grace period unless plugged in
+# - does nothing on machines without a battery
+#
+# overrides (environment): BATTERY_WARN=20  BATTERY_CRIT=5  BATTERY_GRACE=300 (seconds)
+
+set -u
+
+warn=${BATTERY_WARN:-20}
+crit=${BATTERY_CRIT:-5}
+grace=${BATTERY_GRACE:-300}
+
+bat=${BATTERY_DIR:-$(ls -d /sys/class/power_supply/BAT* 2>/dev/null | head -n 1)}
+[[ -n $bat && -r $bat/capacity ]] || exit 0
+
+state=${XDG_RUNTIME_DIR:-/tmp}/battery-notify
+mkdir -p "$state"
+
+capacity=$(<"$bat/capacity")
+status=$(<"$bat/status")
+[[ $status == Unknown ]] && exit 0   # transient, e.g. right after plugging in
+
+limit=100
+if [[ -r $bat/charge_control_end_threshold ]]; then
+  t=$(<"$bat/charge_control_end_threshold")
+  [[ $t =~ ^[0-9]+$ ]] && (( t > 0 && t <= 100 )) && limit=$t
+fi
+level=$(( capacity * 100 / limit ))
+(( level > 100 )) && level=100
+
+last=$(cat "$state/status" 2>/dev/null)
+printf '%s' "$status" > "$state/status"
+
+# one notification slot: a new message replaces the old one instead of stacking
+notify() { notify-send -a battery -h string:x-canonical-private-synchronous:battery "$@"; }
+
+if [[ $status == Discharging ]]; then
+  rm -f "$state/full"
+  [[ -n $last && $last != Discharging ]] && notify "discharging" "power is unplugged" -u normal
+
+  if (( level <= crit )); then
+    if [[ -f $state/critical ]]; then
+      since=$(<"$state/critical")
+      if (( $(date +%s) - since >= grace )); then
+        notify "shutting down" "battery is empty" -u critical
+        systemctl poweroff
+      fi
+    else
+      date +%s > "$state/critical"
+      notify "critical battery ($level%)" "shutting down in $(( grace / 60 )) minutes unless plugged in" -u critical
+    fi
+  elif (( level <= warn )) && [[ ! -f $state/low ]]; then
+    touch "$state/low"
+    notify "low battery ($level%)" "charge the battery soon" -u normal
+  fi
+else
+  # on power: anything pending (low flag, shutdown countdown) is cancelled
+  [[ -f $state/critical ]] && notify "shutdown cancelled" "connected to power" -u normal
+  rm -f "$state/low" "$state/critical"
+
+  if [[ $status == Charging ]]; then
+    [[ $last == Discharging ]] && notify "charging" "connected to power" -u low
+  elif [[ ! -f $state/full ]]; then      # Full / Not charging (at the charge limit)
+    touch "$state/full"
+    [[ -n $last ]] && notify "fully charged" "battery is at ${limit}%" -u low
+  fi
+fi
