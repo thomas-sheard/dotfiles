@@ -55,11 +55,11 @@ if [[ $status == Discharging ]]; then
       # -t 0: never time out (mako's default-timeout would hide it after 1.5s).
       if (( remaining <= 60 )); then left="under a minute"
       else left="$(( (remaining + 59) / 60 )) min."; fi
-      notify "critical battery ($level%)" "shutdown in $left unless plugged in" -u critical -t 0
+      notify "critical battery" "shutdown in $left unless plugged in" -u critical -t 0
     fi
   elif (( level <= warn )) && [[ ! -f $state/low ]]; then
     touch "$state/low"
-    notify "low battery ($level%)" "charge the battery soon" -u low
+    notify "low battery" "charge the battery soon" -u low
   fi
 else
   # on power: anything pending (low flag, shutdown countdown) is cancelled
