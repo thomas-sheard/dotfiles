@@ -59,7 +59,7 @@ if [[ $status == Discharging ]]; then
     fi
   elif (( level <= warn )) && [[ ! -f $state/low ]]; then
     touch "$state/low"
-    notify "low battery ($level%)" "charge the battery soon" -u normal
+    notify "low battery ($level%)" "charge the battery soon" -u low
   fi
 else
   # on power: anything pending (low flag, shutdown countdown) is cancelled
@@ -67,7 +67,7 @@ else
   rm -f "$state/low" "$state/critical"
 
   if [[ $status == Charging ]]; then
-    [[ $last == Discharging ]] && notify "charging" "connected to power" -u low
+    [[ $last == Discharging ]] && notify "charging" "connected to power" -u normal
   elif [[ ! -f $state/full ]]; then      # Full / Not charging (at the charge limit)
     touch "$state/full"
     [[ -n $last ]] && notify "fully charged" "battery is full" -u normal
