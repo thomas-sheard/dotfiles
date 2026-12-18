@@ -41,7 +41,7 @@ local greek = {
   z = "zeta",    h = "eta",    t = "theta",  i = "iota",   k = "kappa",
   l = "lambda",  m = "mu",     n = "nu",     x = "xi",     p = "pi",
   r = "rho",     s = "sigma",  u = "upsilon", f = "phi",   c = "chi",
-  y = "psi",     w = "omega",
+  y = "psi",     w = "omega", q = "tau",
   -- uppercase (only the ones that differ from a latin letter)
   G = "Gamma",   D = "Delta",  T = "Theta",  L = "Lambda", X = "Xi",
   P = "Pi",      S = "Sigma",  U = "Upsilon", F = "Phi",   Y = "Psi",
