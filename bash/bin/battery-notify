@@ -67,9 +67,19 @@ else
   rm -f "$state/low" "$state/critical"
 
   if [[ $status == Charging ]]; then
-    [[ $last == Discharging ]] && notify "charging" "connected to power" -u normal
-  elif [[ ! -f $state/full ]]; then      # Full / Not charging (at the charge limit)
-    touch "$state/full"
-    [[ -n $last ]] && notify "fully charged" "battery is full" -u normal
+    rm -f "$state/full"
+    # from any other status: right after plugging in the kernel often reports
+    # "Not charging" for a moment before "Charging"
+    [[ $last != Charging ]] && notify "charging" "connected to power" -u normal
+  elif [[ $status == Full ]] || (( level >= 98 )); then
+    # sitting at the charge limit (98 allows for rounding when a limit like 80 is set)
+    if [[ ! -f $state/full ]]; then
+      touch "$state/full"
+      [[ -n $last ]] && notify "fully charged" "battery is full" -u normal
+    fi
+  else
+    # on power but not charging, and not full: held by the charge-start threshold, or the
+    # status flickering just after plugging in. never "fully charged".
+    [[ $last == Discharging ]] && notify "plugged in" "not charging yet" -u normal
   fi
 fi
