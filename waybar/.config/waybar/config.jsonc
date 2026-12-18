@@ -22,7 +22,7 @@
   "mpris": {
     "format": "{player_icon} {title} - {artist}",
     "format-paused": "{player_icon} {title} - {artist}",
-    "max-length": 40
+    "max-length": 40,
   },
 
   // DEPRECATED

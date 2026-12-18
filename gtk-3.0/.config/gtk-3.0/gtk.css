@@ -132,10 +132,25 @@ scrollbar slider:hover {
 
 
 tooltip,
-tooltip.background {
+tooltip.background,
+tooltip decoration {
+    background: none;
+    background-color: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+tooltip > box {
     background-color: @background_dark;
     color: @foreground;
-    border-color: @border;
+    border: 1px solid @border;
+    border-radius: 6px;
+    padding: 20px;
+}
+
+tooltip label {
+    text-shadow: none;
 }
 
 
