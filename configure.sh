@@ -10,6 +10,7 @@ real_dirs=(
   ~/bin
   ~/.local/share/fonts
   ~/.config/gtk-3.0
+  ~/.ssh
 )
 
 # migrate: if any of these is still a folded symlink, unstow everything first
