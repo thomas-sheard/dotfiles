@@ -2,6 +2,7 @@
 
 vim.opt.timeoutlen = 300 -- delay for key chord inputs (eg. after leader is pressed)
 vim.opt.filetype = "on" -- detects filetype
+vim.opt.backupcopy = "yes" -- write in place
 
 -- saving / edit history
 
