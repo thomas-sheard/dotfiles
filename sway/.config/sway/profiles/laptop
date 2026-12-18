@@ -1,7 +1,5 @@
 exec_always notify-send "Using laptop configuration" "Change in .config/sway/set_profile"
 
-exec /home/thomas/bin/bash/gammastep_toggle.sh -t 4500
-
 set $mod Mod4
 
 font pango:IosevkaVariant2 10
@@ -50,7 +48,7 @@ bindsym --locked XF86MonBrightnessUp exec brightnessctl set 5%+
 bindsym --locked $mod+XF86MonBrightnessDown exec brightnessctl set 1%-
 bindsym --locked $mod+XF86MonBrightnessUp exec brightnessctl set 1%+
 
-bindsym --locked XF86Display exec /home/thomas/bin/bash/gammastep_toggle.sh -t 4500
+bindsym --locked XF86Display exec ~/bin/gammastep_toggle -t 4500
 # XF86WLAN is airplane mode; actually seems to be a firmware level bind to legitimately disable network and radio. not worth touching, and good to have when needed.
 
 # F9-F12

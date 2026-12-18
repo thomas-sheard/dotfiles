@@ -86,7 +86,11 @@ for_window [app_id="^xdg-desktop-portal-gtk$"] floating enable, resize set width
 
 # toggle tofi (launcher)
 bindsym $mod+space exec pkill tofi-drun || tofi-drun | xargs swaymsg exec --
-bindsym $mod+Control+space exec pkill tofi-run || tofi-run | xargs swaymsg exec --
+#bindsym $mod+Control+space exec pkill tofi-run || tofi-run | xargs swaymsg exec --
+
+# todo list: a full-size translucent foot window laid out like tofi (see ~/bin/todo)
+for_window [app_id="^todo_menu$"] floating enable
+bindsym --release Alt_L exec ~/bin/todo toggle
 
 # kill focused window
 bindsym $mod+q kill
