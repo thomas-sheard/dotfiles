@@ -1,4 +1,4 @@
-exec_always notify-send "Using laptop configuration" "Change in .config/sway/set_profile"
+exec notify-send "Using laptop configuration" "Change in .config/sway/set_profile"
 
 set $mod Mod4
 
